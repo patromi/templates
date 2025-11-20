@@ -1,0 +1,14 @@
+<h2>Lista Studentów</h2>
+<a href="{% url 'student_create' %}">Dodaj nowego studenta</a>
+<ul>
+    {% for student in students %}
+        <li>
+            {{ student }}
+            | <a href="{% url 'student_detail' student.pk %}">Szczegóły</a>
+            | <a href="{% url 'student_update' student.pk %}">Edytuj</a>
+            | <a href="{% url 'student_delete' student.pk %}">Usuń</a>
+        </li>
+    {% empty %}
+        <li>Brak studentów na liście.</li>
+    {% endfor %}
+</ul>

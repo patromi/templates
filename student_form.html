@@ -1,0 +1,7 @@
+<h2>{% if object %}Edytuj{% else %}Dodaj{% endif %} Studenta</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Zapisz</button>
+</form>
+<a href="{% url 'student_list' %}">Anuluj</a>
